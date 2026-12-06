@@ -1,0 +1,67 @@
+ULTRON iOS (iPhone / iPad) - KURULUM KILAVUZU
+=============================================
+
+GEREKENLER:  Mac + Xcode (App Store'dan ucretsiz, 15 veya uzeri) + iPhone (iOS 15 veya uzeri) + kablo.
+Apple ID yeterli (ucretli gelistirici hesabi sart degil). Windows'ta iOS uygulamasi derlenemez.
+
+BU UYGULAMA NE YAPAR?  (Android'deki calisan surumle ayni)
+1) TELEFON MODU: Acilista SADECE Gemini API anahtarini ister (ucretsiz: https://aistudio.google.com/apikey).
+   iPhone dogrudan Google Gemini'ye baglanir: sesli sohbet, kamera, hava durumu ve
+   Google Arama (guncel konularda sessizce arastirir, sonucu sesli ozetler).
+2) PC MODU: Alttaki 🖥 PC dugmesi. Ayni Wi-Fi'deki ULTRON bilgisayarini bulur (192.168.x.x:8765).
+   Bilgisayardaki ULTRON penceresinde "ULTRON UYGULAMA" panelinde gorunen 6 haneli kodu gir.
+
+--------------------------------------------------------------------
+KURULUM  (Mac'te)
+--------------------------------------------------------------------
+1. Terminal'i ac ve XcodeGen'i kur (bir kez):
+        brew install xcodegen
+   ("brew bulunamadi" derse once https://brew.sh adresindeki tek satirlik komutu calistir.)
+2. Bu klasore gir ve projeyi olustur:
+        cd ULTRON-iOS
+        xcodegen generate
+3. Xcode'da ac:
+        open ULTRON.xcodeproj
+4. Xcode'da sol listeden "ULTRON" projesi > TARGETS: ULTRON > "Signing & Capabilities":
+   "Team" olarak kendi Apple ID'ni sec (yoksa "Add an Account..." ile ekle).
+   "Bundle Identifier" baska birinde kullaniliyor hatasi verirse sonuna bir sey ekle
+   (ornek: com.selimtiryaki.ultron2).
+5. iPhone'u kabloyla bagla. iPhone'da: Ayarlar > Gizlilik ve Guvenlik > Gelistirici Modu: ACIK
+   (telefon yeniden baslar). Ustteki cihaz listesinden iPhone'unu sec ve  ▶  (Run) tusuna bas.
+6. Ilk calistirmada iPhone: Ayarlar > Genel > VPN ve Cihaz Yonetimi > kendi Apple ID'n > "Guven".
+7. Uygulama acilinca Gemini API anahtarini gir. Mikrofon / kamera izni sorarsa "Izin ver".
+
+NOT: Ucretsiz Apple ID ile yuklenen uygulama 7 gun sonra acilmaz olur; Xcode'dan tekrar ▶ ile yuklersin.
+
+PLAN B (xcodegen kurmak istemezsen) - elle:
+ a) Xcode > File > New > Project > iOS > App. Product Name: ULTRON, Interface: SwiftUI, Language: Swift,
+    Bundle Identifier: com.selimtiryaki.ultron.
+ b) Otomatik olusan ULTRONApp.swift ve ContentView.swift dosyalarini sil (Move to Trash).
+ c) ULTRON/Sources icindeki 4 .swift dosyasini projeye surukle (Copy items if needed + Target isaretli).
+ d) ULTRON/web klasorunu surukle: "Create folder references" (MAVI klasor) sec, Target isaretli olsun.
+ e) Assets'e ULTRON/Assets.xcassets/AppIcon.appiconset/icon-1024.png dosyasini AppIcon'a surukle.
+ f) Target > Info sekmesine ekle: Privacy - Microphone Usage Description, Privacy - Camera Usage
+    Description, Privacy - Local Network Usage Description (kisa bir aciklama yaz);
+    App Transport Security Settings > "Allow Local Networking" = YES ve
+    "Allow Arbitrary Loads in Web Content" = YES.
+ g) Minimum Deployments: iOS 15.0. Sonra 4-7. adimlar ayni.
+
+--------------------------------------------------------------------
+PC MODU  (ilk kullanim)
+--------------------------------------------------------------------
+- Bilgisayarda ULTRON'u ac, "ULTRON UYGULAMA" panelinde BASLAT'a bas; 6 haneli kod gorunur.
+- iPhone ve bilgisayar AYNI Wi-Fi'de olmali.
+- 🖥 PC dugmesine dokun. iPhone "Yerel agdaki cihazlari bul" izni sorar: "Izin ver" de.
+  (Yanlislikla reddettiysen: Ayarlar > ULTRON > Yerel Ag.) Sonra "YENIDEN TARA".
+- Listeden bilgisayarini sec, 6 haneli kodu gir.
+- Bulunamazsa adresi elle yazabilirsin: 192.168.1.20:8765
+
+SORUN GIDERME
+- Xcode kirmizi hata veriyorsa: hata metnini / ekran goruntusunu gonder, duzeltilir.
+  (Swift kodu Mac olmadan derlenemedi; ilk derlemede kucuk duzeltmeler gerekebilir.)
+- Mikrofon calismiyor: Ayarlar > ULTRON > Mikrofon.
+- Ekran bos kaliyorsa: uygulamayi tamamen kapatip yeniden ac.
+- Safari'den hata ayiklamak icin: iPhone Ayarlar > Safari > Gelismis > Web Inspector, Mac Safari >
+  Gelistir > iPhone'un adi > localhost (yalnizca Debug derlemede).
+
+ICON: ULTRON.ico (256 piksel) 1024'e buyutuldu; biraz yumusak gorunebilir. 1024x1024 PNG verirsen yenilerim.

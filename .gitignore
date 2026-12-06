@@ -1,0 +1,6 @@
+ULTRON.xcodeproj/
+ULTRON/Info.plist
+build/
+DerivedData/
+xcuserdata/
+.DS_Store

@@ -1,0 +1,54 @@
+# ULTRON iOS — XcodeGen tanımı.  Kullanım:  xcodegen generate   →  ULTRON.xcodeproj oluşur
+name: ULTRON
+options:
+  bundleIdPrefix: com.selimtiryaki
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  ULTRON:
+    type: application
+    platform: iOS
+    sources:
+      - path: ULTRON/Sources
+      - path: ULTRON/Assets.xcassets
+      - path: ULTRON/web
+        type: folder
+        buildPhase: resources
+    info:
+      path: ULTRON/Info.plist
+      properties:
+        CFBundleDisplayName: ULTRON
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        "UISupportedInterfaceOrientations~ipad":
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSMicrophoneUsageDescription: "ULTRON ile sesli konuşabilmen için mikrofon gerekir."
+        NSCameraUsageDescription: "ULTRON'un görebilmesi için kamera gerekir (yalnızca sen açınca çalışır)."
+        NSLocalNetworkUsageDescription: "ULTRON, aynı Wi-Fi'deki bilgisayarını bulmak ve ona bağlanmak için yerel ağa erişir."
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.selimtiryaki.ultron
+        PRODUCT_NAME: ULTRON
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
