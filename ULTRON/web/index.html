@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#060001">
+  <title>ULTRON</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Açılış animasyonu (yalnızca CSS; ~3.3 sn sonra kendiliğinden kaybolur) -->
+  <div id="boot" aria-hidden="true">
+    <div class="boot-word"><span>U</span><span>L</span><span>T</span><span>R</span><span>O</span><span>N</span></div>
+    <div class="boot-line"></div>
+    <div class="boot-sub">BAŞLATILIYOR...</div>
+  </div>
+
+  <header>
+    <div class="brand">ULTRON</div>
+    <div class="badges">
+      <span id="badge-server" class="badge off">SUNUCU</span>
+      <span id="badge-agent"  class="badge off">PC</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="cam-wrap" class="hidden">
+      <video id="cam" autoplay playsinline muted></video>
+      <span class="cam-live">● CAM LIVE</span>
+    </div>
+
+    <canvas id="orb"></canvas>
+    <div id="status">BAĞLANIYOR…</div>
+
+    <div id="log"></div>
+  </main>
+
+  <footer>
+    <div class="controls">
+      <button id="btn-mic" class="ctl">🎙️ MIC</button>
+      <button id="btn-cam" class="ctl">📷 CAM</button>
+      <button id="btn-pc" class="ctl hidden" type="button" title="Aynı Wi-Fi'deki bilgisayarı bul">🖥 PC</button>
+      <button id="btn-key" class="ctl hidden" type="button" title="Gemini API anahtarını değiştir">🔑</button>
+    </div>
+    <form id="text-form">
+      <input id="text-input" type="text" placeholder="Yazılı komut gönder…"
+             autocomplete="off">
+      <button type="submit">➤</button>
+    </form>
+    <!-- Hangi surumun calistigi tahmine kalmasin -->
+    <div id="build-stamp"></div>
+  </footer>
+
+  <!-- Herkese açık modda ilk açılış: kullanıcı kendi API anahtarını girer -->
+  <div id="key-screen" class="hidden">
+    <div class="key-box">
+      <div class="key-title">◈ ULTRON</div>
+      <div class="key-sub">Başlamak için kendi ücretsiz Gemini API anahtarını gir.</div>
+      <input id="key-input" type="password" placeholder="Gemini API anahtarı"
+             autocomplete="off" spellcheck="false">
+      <button id="key-save">BAŞLAT</button>
+      <button id="key-cancel" class="hidden" type="button">VAZGEÇ</button>
+      <a class="key-link" href="https://aistudio.google.com/apikey" target="_blank"
+         rel="noopener">Ücretsiz anahtar al → aistudio.google.com/apikey</a>
+      <div class="key-note">Anahtarın yalnızca bu cihazda saklanır.</div>
+    </div>
+  </div>
+
+  <!-- APK: yerel ağdaki bilgisayarı bul / Token gir -->
+  <div id="pc-screen" class="hidden">
+    <div class="key-box">
+      <div class="key-title">◈ PC</div>
+      <div id="pc-sub" class="key-sub">Aynı Wi-Fi'deki ULTRON bilgisayarları taranıyor…</div>
+      <div id="pc-list"></div>
+      <button id="pc-rescan" type="button">YENİDEN TARA</button>
+      <input id="pc-manual" type="text" inputmode="url" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="192.168.1.20:8765  (veya ?t= adresi)">
+      <button id="pc-use" type="button">BU ADRESE BAĞLAN</button>
+      <button id="pc-phone" class="hidden" type="button">TELEFON MODUNA DÖN</button>
+      <button id="pc-close" type="button">KAPAT</button>
+      <div id="pc-note" class="key-note"></div>
+    </div>
+  </div>
+
+  <div id="code-screen" class="hidden">
+    <div class="key-box">
+      <div class="key-title">◈ PC</div>
+      <div id="code-sub" class="key-sub"></div>
+      <input id="code-input" type="text" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="Token veya 6 haneli kod">
+      <button id="code-save" type="button">BAĞLAN</button>
+      <button id="code-cancel" type="button">VAZGEÇ</button>
+      <div id="code-note" class="key-note">Token: bilgisayarda WEB_BASLAT'ın verdiği adresin sonundaki
+        ?t= den sonraki kısım. Bir kez girersin, telefon hatırlar.</div>
+    </div>
+  </div>
+
+  <script src="/static/direct.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
