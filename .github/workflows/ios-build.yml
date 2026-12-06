@@ -1,0 +1,38 @@
+# ULTRON: GitHub Actions uzerinde imzasiz .ipa uretir (Mac gerekmez).
+# Kullanim: GitHub > Actions > "ULTRON ipa derle" > Run workflow > bitince "ULTRON-ipa" artifact'ini indir.
+# Indirilen .ipa'yi Windows'ta Sideloadly veya AltStore ile Apple ID'nle imzalayip iPhone'a yukle.
+name: ULTRON ipa derle
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen kur
+        run: brew install xcodegen
+
+      - name: Proje olustur
+        run: xcodegen generate
+
+      - name: Cihaz (iphoneos) icin imzasiz derle
+        run: >
+          xcodebuild -project ULTRON.xcodeproj -scheme ULTRON
+          -sdk iphoneos -configuration Release
+          -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          build
+
+      - name: .ipa paketle
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ULTRON.app Payload/
+          zip -qr ULTRON.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ULTRON-ipa
+          path: ULTRON.ipa
